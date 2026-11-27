@@ -5,6 +5,36 @@ const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'
 const $=id=>document.getElementById(id), cap=s=>s[0].toUpperCase()+s.slice(1), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('month').innerHTML=months.map((m,i)=>`<option value="${i+1}">${cap(m)}</option>`).join('');
 const date=(y,m,d)=>new Date(Date.UTC(y,m-1,d)), dow=d=>(d.getUTCDay()+6)%7, ms=86400000;
+function actualizarDias() {
+    const anio = Number($('year').value);
+    const mes = Number($('month').value);
+    const diaAnterior = Number($('dia').value) || 1;
+
+    const totalDias = date(anio, mes + 1, 0).getUTCDate();
+
+    $('dia').innerHTML = '';
+
+    for (let dia = 1; dia <= totalDias; dia++) {
+        $('dia').innerHTML += `<option value="${dia}">${dia}</option>`;
+    }
+
+    $('dia').value = Math.min(diaAnterior, totalDias);
+}
+
+$('year').addEventListener('change', actualizarDias);
+$('month').addEventListener('change', actualizarDias);
+
+actualizarDias();
+function actualizarVista() {
+    const vista = $('mode').value;
+
+    $('selectorDia').style.display =
+        vista === 'sample' ? 'flex' : 'none';
+}
+
+$('mode').addEventListener('change', actualizarVista);
+
+actualizarVista();
 function iso(d){const t=new Date(+d);t.setUTCDate(t.getUTCDate()+3-dow(t));const y=t.getUTCFullYear();return {year:y,week:Math.floor((t-date(y,1,1))/ms/7)+1};}
 const lines=n=>'<div class="line"></div>'.repeat(n), square='<span class="square"></span>', checks=n=>`<div class="checks">${square}${lines(1)}</div>`.repeat(n), blank=(w=20)=>`<span class="blank" style="width:${w}mm"></span>`, field=(s,w=20,u='')=>`${s}: ${blank(w)}${u?' '+u:''}`, sub=s=>`<div class="sub">${s}</div>`, spread=(...s)=>`<div class="spread fieldrow">${s.map(x=>`<span>${x}</span>`).join('')}</div>`, sec=(title,body,cls='')=>`<section class="section ${cls}"><h2>${title}</h2><div class="inside">${body}</div></section>`, block=(title,n,p='')=>sec(title,(p?`<div class="small">${p}</div>`:'')+lines(n),'long'), q=(s,n=2)=>`<div class="sub">${s}</div>${lines(n)}`;
 function table(headers,rows,cls='',widths=[]){return `<table class="table ${cls}"><colgroup>${headers.map((_,i)=>`<col${widths[i]?` style="width:${widths[i]}"`:''}>`).join('')}</colgroup><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
@@ -23,5 +53,5 @@ function annual(y){page('Dirección anual',`Objetivos de ${y}`,block('Visión de
 function monthly(y,m,n){const off=dow(date(y,m,1)),rows=Math.ceil((off+n)/7);let cells='';for(let i=0;i<rows*7;i++){const d=i-off+1;if(i%7===0)cells+='<tr>';cells+=d<1||d>n?'<td class="empty"></td>':`<td>${d}</td>`;if(i%7===6)cells+='</tr>';}page('Vista mensual',`${cap(months[m-1])} de ${y}`,`<table class="calendar"><thead><tr>${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table>`+block('Fechas y compromisos importantes',5)+block('Recordatorios del mes',4));page('Dirección mensual',`Objetivos de ${months[m-1]}`,block('Tres resultados prioritarios',5)+block('Trabajo, proyectos y aprendizaje',4)+block('Salud, ejercicio y hábitos',4)+block('Finanzas: ahorro, inversión y deudas',4)+block('Vida personal y bienestar',4));}
 function weekly(y,m,a,b){const i=iso(date(y,m,a)),w=`Semana ISO ${i.week} / ${i.year}`,title=`${a} al ${b} de ${months[m-1]}`;page('Planificación semanal / '+w,title,block('Tres prioridades de la semana',5)+sec('Plan por día','<div class="small">Utiliza solo los días incluidos en el intervalo de esta semana.</div>'+table(['Día','Plan'],days.map((s,j)=>{const d=a+j-dow(date(y,m,a));return [d>=a&&d<=b?`${s} ${d}`:s+' —',''];}),'weekplan',['24%','76%']))+block('Compromisos, obstáculos y preparación',3));page('Evaluación semanal / '+w,title,sec('Indicadores de la semana',spread(field('Días de ejercicio'),field('Promedio de sueño',20,'h'))+spread(field('Días de meditación'),field('Días de lectura / estudio'))+spread(field('Ingresos $'),field('Egresos $'),field('Balance $')))+block('Logros y prioridades completadas',5)+block('¿Qué funcionó bien?',4)+block('¿Qué no funcionó y por qué?',4)+block('Ajustes para la siguiente semana',4));}
 function close(m){page('Cierre mensual',`Resumen financiero de ${months[m-1]}`,sec('Totales del mes',spread(field('Ingresos totales $',30),field('Egresos totales $',30))+spread(field('Balance (ingresos − egresos) $',40))+spread(field('Ahorro neto $',30),field('Inversión neta $',30))+spread(field('Préstamos / deuda (capital neto) $',35)))+sec('Egresos por categoría',table(['Categoría','Presupuesto','Real'],['Alimentación','Transporte','Vivienda y servicios','Salud','Educación y proyectos','Entretenimiento','Otros'].map(s=>[s,'','']),'money',['55%','23%','22%']))+block('Decisiones financieras y gastos a reducir',5)+block('Metas financieras para el próximo mes',4));page('Cierre mensual',`Evaluación personal de ${months[m-1]}`,sec('Indicadores mensuales',spread(field('Sueño promedio',20,'h'),field('Agua promedio',20,'L'))+spread(field('Días de ejercicio'),field('Días de meditación'))+spread(field('Lectura / estudio',20,'min'),field('Peso (si lo registré)',20,'kg'))+spread(field('Energía promedio (1–5)',15),field('Ánimo promedio (1–5)',15)))+block('Principales logros',4)+block('Hábitos y bienestar: qué funcionó',4)+block('Lecciones y aspectos a mejorar',4)+block('Prioridades del siguiente mes',4));}
-function generate(){const y=Number($('year').value),m=Number($('month').value),routine=$('routine').value.split(/\r?\n/).filter(s=>s.trim()).map(s=>{const [h,...a]=s.split('|');return [h.trim(),a.join('|').trim()];});if(!Number.isInteger(y)||y<1900||y>2100){$('status').textContent='Introduce un año entre 1900 y 2100.';return false;}if(routine.length>13||routine.some(([h,a])=>h.length>10||a.length>95)){ $('status').textContent='Para conservar dos páginas por día, usa hasta 13 horarios, con actividades breves (máximo 95 caracteres).';return false;}out=[];ym=`${cap(months[m-1])} ${y}`;const n=date(y,m+1,0).getUTCDate();if($('mode').value==='sample'){daily(1,y,m,routine);}else{if($('annual').checked)annual(y);monthly(y,m,n);for(let a=1;a<=n;){const b=Math.min(n,a+6-dow(date(y,m,a)));weekly(y,m,a,b);for(let d=a;d<=b;d++)daily(d,y,m,routine);a=b+1;}close(m);} $('pages').innerHTML=out.join('');document.title=`Agenda ${ym}`;$('status').textContent=`${ym} · ${out.length} páginas · ${out.length/2} hojas a doble cara.`;const overflow=[...document.querySelectorAll('.page')].filter(p=>{const c=p.querySelector('.content');return c.scrollHeight>c.clientHeight+2;});if(overflow.length){$('status').textContent+=` Advertencia: ${overflow.length} páginas necesitan más espacio. Acorta las actividades antes de imprimir.`;return false;}return true;}
+function generate(){const y=Number($('year').value),m=Number($('month').value),routine=$('routine').value.split(/\r?\n/).filter(s=>s.trim()).map(s=>{const [h,...a]=s.split('|');return [h.trim(),a.join('|').trim()];});if(!Number.isInteger(y)||y<1900||y>2100){$('status').textContent='Introduce un año entre 1900 y 2100.';return false;}if(routine.length>13||routine.some(([h,a])=>h.length>10||a.length>95)){ $('status').textContent='Para conservar dos páginas por día, usa hasta 13 horarios, con actividades breves (máximo 95 caracteres).';return false;}out=[];ym=`${cap(months[m-1])} ${y}`;const n=date(y,m+1,0).getUTCDate();if($('mode').value==='sample'){daily(Number($('dia').value),y,m,routine);}else{if($('annual').checked)annual(y);monthly(y,m,n);for(let a=1;a<=n;){const b=Math.min(n,a+6-dow(date(y,m,a)));weekly(y,m,a,b);for(let d=a;d<=b;d++)daily(d,y,m,routine);a=b+1;}close(m);} $('pages').innerHTML=out.join('');document.title=`Agenda ${ym}`;$('status').textContent=`${ym} · ${out.length} páginas · ${out.length/2} hojas a doble cara.`;const overflow=[...document.querySelectorAll('.page')].filter(p=>{const c=p.querySelector('.content');return c.scrollHeight>c.clientHeight+2;});if(overflow.length){$('status').textContent+=` Advertencia: ${overflow.length} páginas necesitan más espacio. Acorta las actividades antes de imprimir.`;return false;}return true;}
 $('generate').onclick=generate;$('print').onclick=()=>{if(generate())window.print();};generate();

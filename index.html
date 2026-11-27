@@ -1,7 +1,19 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agenda personal mensual</title>
 <link rel="stylesheet" href="./estilos.css"></head><body>
-<header class="controls"><h1>Agenda personal mensual</h1><p>Selecciona el mes, ajusta tu rutina si lo deseas y genera la agenda. No requiere conexión a internet.</p><div class="fields"><label>Año<input id="year" type="number" min="1900" max="2100" value="2027"></label><label>Mes<select id="month"></select></label><label>Vista<select id="mode"><option value="month">Mes completo</option><option value="sample">Muestra de un día</option></select></label><label class="check"><input id="annual" type="checkbox" checked> Objetivos anuales</label><button id="generate">Generar agenda</button><button id="print" class="secondary">Imprimir / Guardar PDF</button></div><details><summary>Editar rutina diaria (opcional)</summary><p>Una actividad por línea, con el formato hora | actividad. Deja la actividad vacía para escribirla a mano.</p><textarea id="routine" spellcheck="false">06:30 | Despertar y rutina matutina (RM-01)
+<header class="controls"><h1>Agenda personal mensual</h1><p>Selecciona el mes, ajusta tu rutina si lo deseas y genera la agenda. No requiere conexión a internet.</p><div class="fields"><label>Año<input id="year" type="number" min="1900" max="2100" value="2027"></label><label>Mes<select id="month"></select></label><label>
+    Vista
+    <select id="mode">
+        <option value="month">Mes completo</option>
+        <option value="sample">Día específico</option>
+    </select>
+</label>
+
+<label id="selectorDia">
+    Día
+    <select id="dia"></select>
+</label>
+<label class="check"><input id="annual" type="checkbox" checked> Objetivos anuales</label><button id="generate">Generar agenda</button><button id="print" class="secondary">Imprimir / Guardar PDF</button></div><details><summary>Editar rutina diaria (opcional)</summary><p>Una actividad por línea, con el formato hora | actividad. Deja la actividad vacía para escribirla a mano.</p><textarea id="routine" spellcheck="false">06:30 | Despertar y rutina matutina (RM-01)
 07:00 | Desayuno y preparación
 08:00 |
 12:00 |
