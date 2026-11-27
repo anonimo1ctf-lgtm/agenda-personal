@@ -4,3 +4,40 @@
 .daily-front .content{gap:1.2mm}.daily-front .inside{padding:.8mm 2mm}.daily-front .checks{height:4.4mm}.daily-front .fieldrow{margin:.6mm 0}.daily-front .sub{margin-top:.6mm}.daily-front .schedule td{height:4mm}.daily-front .money td{height:4.6mm}
 @page{size:letter;margin:0}@media print{html,body{margin:0;background:white}.controls{display:none!important}#pages{display:block;padding:0}.page{box-shadow:none;margin:0;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page:last-child{break-after:auto;page-break-after:auto}}
 @media screen and (max-width:850px){header.controls{margin:10px}#pages{align-items:flex-start;overflow-x:auto}.page{margin-left:8px}}
+
+/* ========================================
+   CALENDARIO MURAL
+   ======================================== */
+
+.page.mural-hoja {
+    padding: 0;
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+.mural-ventana {
+    position: absolute;
+    top: 10.45mm;
+    left: 9.95mm;
+    width: 196mm;
+    height: 258mm;
+    overflow: hidden;
+    outline: 0.25mm dashed #999;
+}
+
+.mural-ventana svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.mural-identificador {
+    position: absolute;
+    bottom: 5mm;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 8pt;
+    color: #555;
+}

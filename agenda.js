@@ -53,5 +53,173 @@ function annual(y){page('Dirección anual',`Objetivos de ${y}`,block('Visión de
 function monthly(y,m,n){const off=dow(date(y,m,1)),rows=Math.ceil((off+n)/7);let cells='';for(let i=0;i<rows*7;i++){const d=i-off+1;if(i%7===0)cells+='<tr>';cells+=d<1||d>n?'<td class="empty"></td>':`<td>${d}</td>`;if(i%7===6)cells+='</tr>';}page('Vista mensual',`${cap(months[m-1])} de ${y}`,`<table class="calendar"><thead><tr>${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table>`+block('Fechas y compromisos importantes',5)+block('Recordatorios del mes',4));page('Dirección mensual',`Objetivos de ${months[m-1]}`,block('Tres resultados prioritarios',5)+block('Trabajo, proyectos y aprendizaje',4)+block('Salud, ejercicio y hábitos',4)+block('Finanzas: ahorro, inversión y deudas',4)+block('Vida personal y bienestar',4));}
 function weekly(y,m,a,b){const i=iso(date(y,m,a)),w=`Semana ISO ${i.week} / ${i.year}`,title=`${a} al ${b} de ${months[m-1]}`;page('Planificación semanal / '+w,title,block('Tres prioridades de la semana',5)+sec('Plan por día','<div class="small">Utiliza solo los días incluidos en el intervalo de esta semana.</div>'+table(['Día','Plan'],days.map((s,j)=>{const d=a+j-dow(date(y,m,a));return [d>=a&&d<=b?`${s} ${d}`:s+' —',''];}),'weekplan',['24%','76%']))+block('Compromisos, obstáculos y preparación',3));page('Evaluación semanal / '+w,title,sec('Indicadores de la semana',spread(field('Días de ejercicio'),field('Promedio de sueño',20,'h'))+spread(field('Días de meditación'),field('Días de lectura / estudio'))+spread(field('Ingresos $'),field('Egresos $'),field('Balance $')))+block('Logros y prioridades completadas',5)+block('¿Qué funcionó bien?',4)+block('¿Qué no funcionó y por qué?',4)+block('Ajustes para la siguiente semana',4));}
 function close(m){page('Cierre mensual',`Resumen financiero de ${months[m-1]}`,sec('Totales del mes',spread(field('Ingresos totales $',30),field('Egresos totales $',30))+spread(field('Balance (ingresos − egresos) $',40))+spread(field('Ahorro neto $',30),field('Inversión neta $',30))+spread(field('Préstamos / deuda (capital neto) $',35)))+sec('Egresos por categoría',table(['Categoría','Presupuesto','Real'],['Alimentación','Transporte','Vivienda y servicios','Salud','Educación y proyectos','Entretenimiento','Otros'].map(s=>[s,'','']),'money',['55%','23%','22%']))+block('Decisiones financieras y gastos a reducir',5)+block('Metas financieras para el próximo mes',4));page('Cierre mensual',`Evaluación personal de ${months[m-1]}`,sec('Indicadores mensuales',spread(field('Sueño promedio',20,'h'),field('Agua promedio',20,'L'))+spread(field('Días de ejercicio'),field('Días de meditación'))+spread(field('Lectura / estudio',20,'min'),field('Peso (si lo registré)',20,'kg'))+spread(field('Energía promedio (1–5)',15),field('Ánimo promedio (1–5)',15)))+block('Principales logros',4)+block('Hábitos y bienestar: qué funcionó',4)+block('Lecciones y aspectos a mejorar',4)+block('Prioridades del siguiente mes',4));}
-function generate(){const y=Number($('year').value),m=Number($('month').value),routine=$('routine').value.split(/\r?\n/).filter(s=>s.trim()).map(s=>{const [h,...a]=s.split('|');return [h.trim(),a.join('|').trim()];});if(!Number.isInteger(y)||y<1900||y>2100){$('status').textContent='Introduce un año entre 1900 y 2100.';return false;}if(routine.length>13||routine.some(([h,a])=>h.length>10||a.length>95)){ $('status').textContent='Para conservar dos páginas por día, usa hasta 13 horarios, con actividades breves (máximo 95 caracteres).';return false;}out=[];ym=`${cap(months[m-1])} ${y}`;const n=date(y,m+1,0).getUTCDate();if($('mode').value==='sample'){daily(Number($('dia').value),y,m,routine);}else{if($('annual').checked)annual(y);monthly(y,m,n);for(let a=1;a<=n;){const b=Math.min(n,a+6-dow(date(y,m,a)));weekly(y,m,a,b);for(let d=a;d<=b;d++)daily(d,y,m,routine);a=b+1;}close(m);} $('pages').innerHTML=out.join('');document.title=`Agenda ${ym}`;$('status').textContent=`${ym} · ${out.length} páginas · ${out.length/2} hojas a doble cara.`;const overflow=[...document.querySelectorAll('.page')].filter(p=>{const c=p.querySelector('.content');return c.scrollHeight>c.clientHeight+2;});if(overflow.length){$('status').textContent+=` Advertencia: ${overflow.length} páginas necesitan más espacio. Acorta las actividades antes de imprimir.`;return false;}return true;}
+// ========================================
+// CALENDARIO MURAL
+// ========================================
+
+function generarCalendarioMural(anio, mes) {
+
+    const anchoHoja = 196;
+    const altoHoja = 258;
+
+    const anchoTotal = anchoHoja * 3;
+    const altoTotal = altoHoja * 2;
+
+    const totalDias = date(anio, mes + 1, 0).getUTCDate();
+    const primerDia = dow(date(anio, mes, 1));
+    const semanas = Math.ceil((primerDia + totalDias) / 7);
+
+    const margen = 6;
+    const inicioCalendario = 56;
+
+    const anchoCelda = (anchoTotal - margen * 2) / 7;
+
+    const altoCelda =
+        (altoTotal - inicioCalendario - margen) / semanas;
+
+    let contenido = '';
+
+    // Título del calendario
+
+    contenido += `
+        <text
+            x="${anchoTotal / 2}"
+            y="25"
+            font-size="15"
+            font-weight="bold"
+            text-anchor="middle">
+            ${months[mes - 1].toUpperCase()} ${anio}
+        </text>
+    `;
+
+    // Encabezados de los días
+
+    days.forEach((nombre, indice) => {
+
+        const x = margen + indice * anchoCelda;
+
+        contenido += `
+            <rect
+                x="${x}"
+                y="36"
+                width="${anchoCelda}"
+                height="20"
+                fill="#eeeeee"
+                stroke="#333"
+                stroke-width="0.4"
+            />
+
+            <text
+                x="${x + anchoCelda / 2}"
+                y="49"
+                font-size="6"
+                font-weight="bold"
+                text-anchor="middle">
+                ${nombre.toUpperCase()}
+            </text>
+        `;
+    });
+
+    // Generar las casillas del calendario
+
+    for (let i = 0; i < semanas * 7; i++) {
+
+        const dia = i - primerDia + 1;
+
+        const columna = i % 7;
+        const fila = Math.floor(i / 7);
+
+        const x = margen + columna * anchoCelda;
+        const y = inicioCalendario + fila * altoCelda;
+
+        const diaValido = dia >= 1 && dia <= totalDias;
+
+        contenido += `
+            <rect
+                x="${x}"
+                y="${y}"
+                width="${anchoCelda}"
+                height="${altoCelda}"
+                fill="${diaValido ? '#ffffff' : '#eeeeee'}"
+                stroke="#333"
+                stroke-width="0.4"
+            />
+        `;
+
+        if (diaValido) {
+
+            contenido += `
+                <text
+                    x="${x + 4}"
+                    y="${y + 10}"
+                    font-size="7"
+                    font-weight="bold">
+                    ${dia}
+                </text>
+            `;
+        }
+    }
+
+    // Dividir el calendario en seis hojas
+
+    const hojas = [];
+
+    for (let fila = 0; fila < 2; fila++) {
+
+        for (let columna = 0; columna < 3; columna++) {
+
+            const numeroHoja = fila * 3 + columna + 1;
+
+            hojas.push(`
+                <article class="page mural-hoja">
+
+                    <div class="mural-ventana">
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="${columna * anchoHoja}
+                                     ${fila * altoHoja}
+                                     ${anchoHoja}
+                                     ${altoHoja}"
+                            font-family="Arial"
+                            fill="#222">
+
+                            ${contenido}
+
+                        </svg>
+
+                    </div>
+
+                    <div class="mural-identificador">
+                        Calendario mural |
+                        ${months[mes - 1]} ${anio} |
+                        Hoja ${numeroHoja} de 6
+                    </div>
+
+                </article>
+            `);
+        }
+    }
+
+    return hojas;
+}
+
+function generate(){const y=Number($('year').value),m=Number($('month').value),routine=$('routine').value.split(/\r?\n/).filter(s=>s.trim()).map(s=>{const [h,...a]=s.split('|');return [h.trim(),a.join('|').trim()];});if(!Number.isInteger(y)||y<1900||y>2100){$('status').textContent='Introduce un año entre 1900 y 2100.';return false;}// Generar únicamente el calendario mural
+
+if ($('mode').value === 'mural') {
+
+    out = generarCalendarioMural(y, m);
+
+    ym = `${cap(months[m - 1])} ${y}`;
+
+    $('pages').innerHTML = out.join('');
+
+    document.title = `Calendario mural ${ym}`;
+
+    $('status').textContent =
+        `${ym} · 6 páginas · 6 hojas a una sola cara.`;
+
+    return true;
+}
+if(routine.length>13||routine.some(([h,a])=>h.length>10||a.length>95)){ $('status').textContent='Para conservar dos páginas por día, usa hasta 13 horarios, con actividades breves (máximo 95 caracteres).';return false;}out=[];ym=`${cap(months[m-1])} ${y}`;const n=date(y,m+1,0).getUTCDate();if($('mode').value==='sample'){daily(Number($('dia').value),y,m,routine);}else{if($('annual').checked)annual(y);monthly(y,m,n);for(let a=1;a<=n;){const b=Math.min(n,a+6-dow(date(y,m,a)));weekly(y,m,a,b);for(let d=a;d<=b;d++)daily(d,y,m,routine);a=b+1;}close(m);} $('pages').innerHTML=out.join('');document.title=`Agenda ${ym}`;$('status').textContent=`${ym} · ${out.length} páginas · ${out.length/2} hojas a doble cara.`;const overflow=[...document.querySelectorAll('.page')].filter(p=>{const c=p.querySelector('.content');return c.scrollHeight>c.clientHeight+2;});if(overflow.length){$('status').textContent+=` Advertencia: ${overflow.length} páginas necesitan más espacio. Acorta las actividades antes de imprimir.`;return false;}return true;}
 $('generate').onclick=generate;$('print').onclick=()=>{if(generate())window.print();};generate();
