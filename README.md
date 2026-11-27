@@ -27,7 +27,8 @@ No requiere instalar programas, crear una cuenta ni contratar ningún servicio.
 - Exportación a PDF.
 - Dos páginas por cada día.
 - Diseño en escala de grises para reducir el consumo de tinta.
-
+- Generación e impresión de un día específico.
+- Calendario mensual mural de seis hojas tamaño carta.
 ## 📖 Contenido de la agenda
 
 ### 🎯 Planificación anual
@@ -130,7 +131,8 @@ También se incluye un espacio para observaciones e intenciones para el día sig
 3. Selecciona el mes.
 4. Selecciona el tipo de vista:
    - **Mes completo:** genera todos los formatos correspondientes al mes.
-   - **Muestra de un día:** genera las dos páginas del primer día del mes seleccionado.
+   - **Día específico:** permite seleccionar e imprimir cualquier día del mes.
+   - **Calendario mural:** genera un calendario mensual dividido en seis hojas tamaño carta.
 5. Activa o desactiva la opción de incluir objetivos anuales.
 6. Personaliza tu rutina diaria si lo deseas.
 7. Presiona **Generar agenda**.
@@ -186,6 +188,34 @@ Las modificaciones de la rutina no se guardan automáticamente. Se recomienda co
 Se recomienda utilizar Google Chrome o Microsoft Edge para obtener mejores resultados de impresión.
 
 Antes de imprimir un mes completo, genera una muestra de un día para comprobar que la configuración sea correcta.
+## 📅 Calendario mensual mural
+
+Esta modalidad permite generar un calendario de gran formato
+para colocar en una pared y registrar compromisos, actividades
+y fechas importantes.
+
+### Características
+
+- Seis hojas tamaño carta.
+- Orientación vertical.
+- Distribución de tres columnas y dos filas.
+- Dimensiones finales aproximadas de 58.8 × 51.6 cm.
+- Diseño en escala de grises.
+- Guías de recorte y numeración de hojas.
+- Generación independiente de la agenda diaria y mensual.
+
+### Instrucciones de impresión y ensamblaje
+
+1. Seleccionar el año y el mes.
+2. Seleccionar la vista Calendario mural.
+3. Generar el calendario.
+4. Imprimir a una sola cara, con escala del 100 %.
+5. Recortar las hojas siguiendo las guías.
+6. Unirlas en el siguiente orden:
+
+| Hoja 1 | Hoja 2 | Hoja 3 |
+|--------|--------|--------|
+| Hoja 4 | Hoja 5 | Hoja 6 |
 
 ## 🗓️ Metodología de uso recomendada
 
