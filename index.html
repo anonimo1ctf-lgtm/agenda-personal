@@ -14,17 +14,69 @@
     Día
     <select id="dia"></select>
 </label>
-<label class="check"><input id="annual" type="checkbox" checked> Objetivos anuales</label><button id="generate">Generar agenda</button><button id="print" class="secondary">Imprimir / Guardar PDF</button></div><details><summary>Editar rutina diaria (opcional)</summary><p>Una actividad por línea, con el formato hora | actividad. Deja la actividad vacía para escribirla a mano.</p><textarea id="routine" spellcheck="false">06:30 | Despertar y rutina matutina (RM-01)
-07:00 | Desayuno y preparación
+<label class="check"><input id="annual" type="checkbox" checked> Objetivos anuales</label><button id="generate">Generar agenda</button><button id="print" class="secondary">Imprimir / Guardar PDF</button></div><details id="editorRutina">
+    <summary>Editar rutina diaria (opcional)</summary><p>Una actividad por línea, con el formato hora | actividad. Deja la actividad vacía para escribirla a mano.</p><textarea id="routine" spellcheck="false">
+06:00 | Despertar
+06:30 | Rutina matutina
+07:00 | Desayuno
 08:00 |
+09:00 |
+10:00 |
+11:00 |
 12:00 |
+13:00 | Comida
+14:00 |
+15:00 |
+16:00 |
 17:00 |
+18:00 |
 18:30 |
 19:00 |
-20:00 | Cena y tiempo personal
+20:00 | Cena
 21:00 |
-22:00 | Aseo y meditación
-22:30 | Registro personal y financiero
-22:40 | Preparar agenda de mañana
-23:00 | Dormir</textarea><p>Después de editar, pulsa Generar agenda. Si quieres conservar cambios, guarda una copia de tu rutina por separado.</p></details><div id="status" role="status"></div></header><main id="pages"></main>
+22:00 | Preparar el día siguiente
+23:00 | Descanso
+</textarea><p>Después de editar, pulsa Generar agenda. Si quieres conservar cambios, guarda una copia de tu rutina por separado.</p></details>
+
+<details id="editorHabitos">
+    <summary>Personalizar hábitos diarios</summary>
+
+    <p>
+        Selecciona los hábitos que deseas incluir
+        en tu agenda diaria.
+    </p>
+
+    <div class="acciones-habitos">
+        <button type="button" id="seleccionarTodos">
+            Seleccionar todos
+        </button>
+
+        <button type="button" id="deseleccionarTodos">
+            Deseleccionar todos
+        </button>
+    </div>
+
+    <div id="listaHabitos"></div>
+
+    <div class="nuevo-habito">
+        <input
+            type="text"
+            id="nuevoHabito"
+            placeholder="Escribe un nuevo hábito"
+            maxlength="100"
+        >
+
+        <button type="button" id="agregarHabito">
+            Agregar hábito
+        </button>
+    </div>
+
+    <button type="button" id="restaurarHabitos">
+        Restaurar hábitos predeterminados
+    </button>
+
+    <p id="contadorHabitos"></p>
+</details>
+
+<div id="status" role="status"></div></header><main id="pages"></main>
 <script src="./agenda.js"></script></body></html>

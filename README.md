@@ -1,3 +1,4 @@
+
 # 📒 Agenda Personal Mensual
 
 ## 📌 Descripción
@@ -17,18 +18,27 @@ No requiere instalar programas, crear una cuenta ni contratar ningún servicio.
 - Generación automática de agendas mensuales.
 - Selección de mes y año.
 - Compatibilidad con años bisiestos.
+- Cuatro páginas por cada día.
 - Rutinas diarias personalizables.
+- Editor de hábitos diarios.
+- Selección individual de hábitos.
+- Creación, edición y eliminación de hábitos.
+- Restauración de hábitos predeterminados.
+- Guardado automático de preferencias en el navegador.
 - Seguimiento de objetivos y hábitos.
 - Registro de ingresos y egresos.
 - Seguimiento del bienestar físico y emocional.
 - Planificación y evaluación semanal.
 - Evaluación personal y financiera mensual.
 - Diseño optimizado para impresión en tamaño carta.
-- Exportación a PDF.
-- Dos páginas por cada día.
+- Compatibilidad con impresión en formato folleto mediante software externo.
+- Exportación a PDF mediante el navegador.
 - Diseño en escala de grises para reducir el consumo de tinta.
 - Generación e impresión de un día específico.
 - Calendario mensual mural de seis hojas tamaño carta.
+- Contador de páginas y hojas necesarias.
+- Validación del contenido para prevenir desbordamientos.
+
 ## 📖 Contenido de la agenda
 
 ### 🎯 Planificación anual
@@ -56,7 +66,18 @@ No requiere instalar programas, crear una cuenta ni contratar ningún servicio.
 - Seguimiento de hábitos.
 - Ajustes para la siguiente semana.
 
-### ✅ Agenda diaria
+## 📑 Estructura de la agenda diaria
+
+Cada día está organizado en cuatro páginas independientes.
+
+| Página | Contenido |
+|---|---|
+| 1 | Planificación diaria |
+| 2 | Hábitos diarios |
+| 3 | Finanzas personales |
+| 4 | Bienestar y reflexión |
+
+### 📋 Página 1. Planificación diaria
 
 - Fecha completa.
 - Número de semana.
@@ -68,10 +89,35 @@ No requiere instalar programas, crear una cuenta ni contratar ningún servicio.
 - Pendientes sin horario.
 - Actividades no completadas o por reprogramar.
 
-### 💰 Registro financiero diario
+### ✅ Página 2. Hábitos diarios
 
-- Tres espacios para registrar ingresos.
-- Ocho espacios para registrar egresos.
+Permite realizar un seguimiento diario de hábitos relacionados con:
+
+- Salud física.
+- Desarrollo intelectual.
+- Productividad.
+- Desarrollo profesional.
+- Bienestar emocional.
+- Relaciones personales.
+- Disciplina.
+- Crecimiento personal.
+- Educación y responsabilidad financiera.
+
+Cada hábito dispone de una casilla para registrar su cumplimiento.
+
+También incluye:
+
+- Número de hábitos programados.
+- Número de hábitos completados.
+- Porcentaje de cumplimiento.
+- Espacio para observaciones.
+
+El usuario puede personalizar completamente su lista de hábitos.
+
+### 💰 Página 3. Finanzas personales
+
+- Cinco espacios para registrar ingresos.
+- Doce espacios para registrar egresos.
 - Concepto, categoría e importe de cada movimiento.
 - Total de ingresos.
 - Total de egresos.
@@ -81,13 +127,17 @@ No requiere instalar programas, crear una cuenta ni contratar ningún servicio.
 - Préstamos y deudas.
 - Observaciones financieras.
 
-Los importes están expresados en pesos mexicanos (MXN). Los cálculos se realizan manualmente al completar la agenda.
+Los importes están expresados en pesos mexicanos (MXN).
 
-### ❤️ Registro personal diario
+Los cálculos se realizan manualmente al completar la agenda.
+
+### ❤️ Página 4. Bienestar y reflexión
 
 Permite llevar un seguimiento de los siguientes indicadores:
 
+- Hora de dormir y despertar.
 - Horas y calidad del sueño.
+- Despertares durante la noche.
 - Nivel de energía.
 - Estado de ánimo.
 - Sensación de salud.
@@ -98,11 +148,9 @@ Permite llevar un seguimiento de los siguientes indicadores:
 - Peso corporal.
 - Meditación.
 - Tiempo de lectura o estudio.
-- Ejercicio físico.
+- Duración e intensidad del ejercicio físico.
+- Sensaciones durante y después del ejercicio.
 - Molestias físicas o síntomas.
-- Cumplimiento de hábitos.
-
-### 🧠 Reflexión personal
 
 Al finalizar cada día, se propone responder las siguientes preguntas:
 
@@ -135,9 +183,10 @@ También se incluye un espacio para observaciones e intenciones para el día sig
    - **Calendario mural:** genera un calendario mensual dividido en seis hojas tamaño carta.
 5. Activa o desactiva la opción de incluir objetivos anuales.
 6. Personaliza tu rutina diaria si lo deseas.
-7. Presiona **Generar agenda**.
-8. Revisa los formatos generados.
-9. Presiona **Imprimir / Guardar PDF**.
+7. Personaliza y selecciona tus hábitos diarios.
+8. Presiona **Generar agenda**.
+9. Revisa los formatos generados y las posibles advertencias.
+10. Presiona **Imprimir / Guardar PDF**.
 
 ## ⚙️ Personalizar la rutina diaria
 
@@ -148,29 +197,75 @@ Utiliza el formato `hora | actividad`, escribiendo una actividad por línea.
 Ejemplo:
 
 ```text
-06:30 | Despertar
+06:00 | Despertar
+06:30 | Rutina matutina
 07:00 | Desayuno
-08:00 | Trabajo
+08:00 |
+09:00 |
+10:00 |
+11:00 |
 12:00 |
-17:00 | Estudio
+13:00 | Comida
+14:00 |
+15:00 |
+16:00 |
+17:00 |
 18:00 |
-19:00 | Proyecto personal
+18:30 |
+19:00 |
 20:00 | Cena
-21:00 | Ejercicio
-22:00 | Meditación
-22:30 | Registro personal
-23:00 | Dormir
+21:00 |
+22:00 | Preparar el día siguiente
+23:00 | Descanso
 ```
 
 Puedes dejar actividades vacías para completarlas posteriormente a mano.
 
-Se permite un máximo de 13 horarios y 95 caracteres por actividad, con el objetivo de conservar la distribución de dos páginas por día.
+Se permite un máximo de:
 
-Después de realizar cualquier modificación, presiona **Generar agenda**.
+- 20 horarios diarios.
+- 95 caracteres por actividad.
 
-Las modificaciones de la rutina no se guardan automáticamente. Se recomienda conservar una copia del texto personalizado.
+Las modificaciones se guardan automáticamente en el almacenamiento local del navegador.
+
+Después de realizar cualquier modificación, presiona **Generar agenda** para actualizar los formatos.
+
+## 🎯 Personalizar los hábitos diarios
+
+El editor de hábitos permite adaptar la agenda a los objetivos y necesidades de cada usuario.
+
+### Funciones disponibles
+
+- Seleccionar hábitos individualmente.
+- Deseleccionar hábitos individualmente.
+- Seleccionar todos los hábitos.
+- Deseleccionar todos los hábitos.
+- Agregar nuevos hábitos.
+- Editar hábitos existentes.
+- Eliminar hábitos.
+- Restaurar los hábitos predeterminados.
+- Consultar el número de hábitos seleccionados.
+
+Únicamente los hábitos seleccionados aparecerán en la agenda impresa.
+
+### Límites
+
+- Máximo de 25 hábitos activos simultáneamente.
+- Máximo de 100 caracteres por nombre de hábito.
+
+Es posible mantener una lista de hábitos superior a 25 elementos, siempre que no se supere el límite de hábitos activos al generar la agenda.
+
+Los nombres demasiado extensos pueden requerir espacio adicional. La aplicación comprueba si el contenido generado presenta desbordamientos.
+
+### Guardado automático
+
+Los hábitos personalizados y su estado de selección se conservan mediante el almacenamiento local del navegador.
+
+No es necesario volver a configurarlos cada vez que se utiliza la aplicación en el mismo navegador y perfil.
 
 ## 🖨️ Configuración de impresión recomendada
+
+### Impresión convencional en tamaño carta
 
 | Parámetro | Configuración |
 |---|---|
@@ -187,12 +282,52 @@ Las modificaciones de la rutina no se guardan automáticamente. Se recomienda co
 
 Se recomienda utilizar Google Chrome o Microsoft Edge para obtener mejores resultados de impresión.
 
-Antes de imprimir un mes completo, genera una muestra de un día para comprobar que la configuración sea correcta.
+### Impresión en formato folleto
+
+También es posible imprimir la agenda en formato folleto para obtener una presentación compacta de aproximadamente media carta.
+
+1. Genera la agenda.
+2. Presiona **Imprimir / Guardar PDF**.
+3. Guarda el documento en formato PDF y tamaño carta.
+4. Abre el PDF con un programa compatible con impresión de folletos.
+5. Selecciona papel tamaño carta.
+6. Activa la impresión en formato folleto.
+7. Configura la impresión a doble cara.
+8. Realiza una prueba de impresión.
+9. Dobla y encuaderna las hojas.
+
+La distribución y el orden de las páginas del folleto son administrados por el software de impresión externo.
+
+La aplicación genera las páginas en su orden natural de lectura.
+
+### Distribución de un día en formato folleto
+
+Para un documento de muestra de cuatro páginas:
+
+| Cara | Mitad izquierda | Mitad derecha |
+|---|---|---|
+| Anverso | Página 4 | Página 1 |
+| Reverso | Página 2 | Página 3 |
+
+Esta distribución corresponde a un folleto individual de cuatro páginas con lectura de izquierda a derecha.
+
+En documentos mensuales, la distribución depende de la cantidad total de páginas y de la configuración del programa de impresión.
+
+### Consumo estimado de papel
+
+| Modalidad | Hojas necesarias para cuatro páginas |
+|---|---:|
+| Una sola cara | 4 |
+| Doble cara | 2 |
+| Formato folleto | 1 |
+
+La aplicación muestra una estimación del número de páginas y hojas necesarias para imprimir la agenda generada.
+
+Antes de imprimir un mes completo, genera una muestra de un día para comprobar la legibilidad, los márgenes y el espacio disponible para escribir.
+
 ## 📅 Calendario mensual mural
 
-Esta modalidad permite generar un calendario de gran formato
-para colocar en una pared y registrar compromisos, actividades
-y fechas importantes.
+Esta modalidad permite generar un calendario de gran formato para colocar en una pared y registrar compromisos, actividades y fechas importantes.
 
 ### Características
 
@@ -214,7 +349,7 @@ y fechas importantes.
 6. Unirlas en el siguiente orden:
 
 | Hoja 1 | Hoja 2 | Hoja 3 |
-|--------|--------|--------|
+|---|---|---|
 | Hoja 4 | Hoja 5 | Hoja 6 |
 
 ## 🗓️ Metodología de uso recomendada
@@ -225,11 +360,11 @@ y fechas importantes.
 
 **Al inicio de la semana:** establecer prioridades y planificar actividades.
 
-**Por la mañana:** organizar las actividades del día.
+**Por la mañana:** organizar las actividades del día y revisar los hábitos programados.
 
-**Durante el día:** registrar actividades completadas, pendientes, ingresos y egresos.
+**Durante el día:** registrar actividades completadas, hábitos, pendientes, ingresos y egresos.
 
-**Por la noche:** completar el registro personal, reflexionar sobre el día y preparar las actividades de mañana.
+**Por la noche:** evaluar el cumplimiento de los hábitos, completar el registro personal, reflexionar sobre el día y preparar las actividades de mañana.
 
 **Al finalizar la semana:** evaluar resultados y realizar ajustes.
 
@@ -239,15 +374,34 @@ y fechas importantes.
 
 La aplicación funciona directamente en el navegador y no requiere una base de datos ni una cuenta de usuario.
 
+### Información almacenada localmente
+
+La aplicación utiliza `localStorage` para conservar:
+
+- La rutina diaria personalizada.
+- Los hábitos personalizados.
+- El estado de selección de los hábitos.
+
+Estas preferencias permanecen en el navegador y no son enviadas por la aplicación a una base de datos externa.
+
+Las preferencias no se sincronizan automáticamente entre dispositivos, navegadores o perfiles.
+
+Si se eliminan los datos del sitio web, las preferencias guardadas pueden perderse.
+
+### Información personal y financiera
+
 Los registros personales, financieros y de bienestar están destinados a completarse manualmente después de imprimir la agenda.
 
 La aplicación no almacena ni sincroniza estos registros.
+
+El código fuente contiene una plantilla genérica que cada usuario puede adaptar a sus propias necesidades.
 
 ## 💻 Tecnologías utilizadas
 
 - HTML5.
 - CSS3.
 - JavaScript.
+- Web Storage API (localStorage).
 - GitHub Pages.
 
 ## 📂 Estructura del proyecto
@@ -262,15 +416,51 @@ agenda-personal/
 
 El proyecto no requiere librerías externas ni procesos de compilación.
 
+## 🛠️ Ejecutar el proyecto localmente
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/anonimo1ctf-lgtm/agenda-personal.git
+```
+
+Accede al directorio:
+
+```bash
+cd agenda-personal
+```
+
+Abre el archivo `index.html` en tu navegador.
+
+También puedes utilizar Visual Studio Code y la extensión Live Server para trabajar en el desarrollo del proyecto.
+
+No es necesario instalar dependencias.
+
+## ⚠️ Consideraciones y limitaciones
+
+- El año debe encontrarse entre 1900 y 2100.
+- Se permite un máximo de 19 horarios diarios.
+- Cada actividad admite un máximo de 95 caracteres.
+- Se permite un máximo de 25 hábitos activos.
+- Cada nombre de hábito admite un máximo de 100 caracteres.
+- La extensión del contenido puede afectar el espacio disponible en las páginas.
+- Los cálculos financieros y porcentajes de cumplimiento se realizan manualmente.
+- Las preferencias se almacenan localmente y no se sincronizan entre dispositivos.
+- La impresión en formato folleto requiere un programa externo compatible.
+- La configuración de impresión puede variar según el navegador y la impresora.
+
 ## 🔮 Posibles mejoras futuras
 
-- Guardado automático de preferencias.
-- Personalización de los formatos.
-- Editor de hábitos.
+- Exportación e importación de preferencias.
+- Copias de seguridad de hábitos y rutinas.
+- Personalización avanzada de los formatos.
+- Plantillas de hábitos por objetivos.
 - Modo digital interactivo.
 - Estadísticas de productividad.
 - Gráficas financieras y de bienestar.
 - Aplicación web instalable (PWA).
+- Compatibilidad con diferentes tamaños de papel.
+- Internacionalización y selección de moneda.
 
 ## 📈 Filosofía del proyecto
 
